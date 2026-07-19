@@ -1,0 +1,26 @@
+import React from "react";
+import { Link } from "react-router-dom";
+
+const LOGO_URL = "https://media.base44.com/images/public/6a37470530860e01c5ea19ee/1f3d2a49c_generated_image.png";
+
+export default function AuthLayout({ icon: Icon, title, subtitle, footer, children }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-10">
+          <Link to="/" className="inline-flex items-center justify-center mb-4">
+            <img src={LOGO_URL} alt="Octavian" className="w-14 h-14 rounded-2xl object-cover glow-red-sm" />
+          </Link>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">{title}</h1>
+          {subtitle && <p className="text-muted-foreground mt-2">{subtitle}</p>}
+        </div>
+        <div className="bg-card rounded-2xl shadow-sm border border-border p-8">
+          {children}
+        </div>
+        {footer && (
+          <p className="text-center text-sm text-muted-foreground mt-6">{footer}</p>
+        )}
+      </div>
+    </div>
+  );
+}
